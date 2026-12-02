@@ -1,0 +1,123 @@
+<!-- Note: This script was created by someone from Germany, which is why many outputs and texts are in German. -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Weihnachts-Countdown</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #111827;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .card {
+            background-color: #1f2937;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 90%;
+            border: 1px solid #374151;
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #f87171;
+        }
+        .box {
+            background-color: #111827;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            border-left: 4px solid #10b981;
+        }
+        .extra-time {
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #374151;
+            font-size: 0.95rem;
+            color: #34d399;
+        }
+        .status {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🎄 Roblox Bio-Countdown</h1>
+        <div class="box" id="countdown-text">
+            Berechne Countdown...
+        </div>
+        <div class="status">
+            Zeitzone: Deutschland (Europe/Berlin)
+        </div>
+    </div>
+
+    <script>
+        // Note: This script was created by someone from Germany, which is why many outputs and texts are in German.
+        function updateCountdown() {
+            const nowStr = new Date().toLocaleString("en-US", { timeZone: "Europe/Berlin" });
+            const now = new Date(nowStr);
+            const year = now.getFullYear();
+
+            const decemberStart = new Date(year, 11, 1, 0, 0, 0);
+            const christmas24 = new Date(year, 11, 24, 0, 0, 0);
+            const christmas25 = new Date(year, 11, 25, 0, 0, 0);
+            const christmas26 = new Date(year, 11, 26, 0, 0, 0);
+            const christmasEnd = new Date(year, 11, 27, 0, 0, 0);
+            const newYearsEve = new Date(year, 11, 31, 0, 0, 0);
+
+            const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+            const diffNextDaySec = Math.floor((nextDay - now) / 1000);
+            const remMinutes = Math.floor((diffNextDaySec % 3600) / 60);
+            const remSeconds = diffNextDaySec % 60;
+
+            const display = document.getElementById("countdown-text");
+            let mainText = "";
+
+            if (now < decemberStart) {
+                const diff = Math.floor((decemberStart - now) / 1000);
+                const days = Math.floor(diff / 86400);
+                let months = (11 - now.getMonth()) - (now.getDate() > 1 ? 1 : 0);
+                if (months < 0) months = 0;
+                mainText = `Countdown bis Dezember: ${days} Tage<br>Das sind noch ${months} Monate!`;
+            } else if (now < christmas24) {
+                const hoursTomorrow = Math.floor(diffNextDaySec / 3600);
+                const daysChristmas = Math.floor((christmas24 - now) / (1000 * 86400));
+                mainText = `Noch ${hoursTomorrow} Stunden bis zum nächsten Tag<br>Das sind noch ${daysChristmas} Tage bis Weihnachten!`;
+            } else if (now < christmas25) {
+                mainText = `<strong>Frohe Weihnachten! 🎄</strong>`;
+            } else if (now < christmas26) {
+                mainText = `<strong>Viel Spaß beim Geschenke auspacken 🎁</strong>`;
+            } else if (now < christmasEnd) {
+                mainText = `<strong>Frohe Weihnachten! 🎄</strong>`;
+            } else if (now < newYearsEve) {
+                mainText = `Aktuell nichts Besonderes ✨`;
+            } else {
+                mainText = `<span style="font-size: 2rem;">🎆</span>`;
+            }
+
+            display.innerHTML = `
+                <div>${mainText}</div>
+                <div class="extra-time">Hier gibt's noch die Minuten und Sekunden: <strong>${remMinutes} Minuten und ${remSeconds} Sekunden</strong></div>
+            `;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
